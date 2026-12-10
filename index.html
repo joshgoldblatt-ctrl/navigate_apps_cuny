@@ -18,63 +18,75 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Navigate apps for CUNY</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --page:#ebebe9;
-  --paper:#ffffff;
-  --wash:#f4f4f3;
-  --ink:#141414;
-  --muted:#5c5c5a;
-  --faint:#8a8a87;
-  --line:#d6d6d3;
-  --line-strong:#8a8a87;
-  --key:#0b5c7a;
-  --key-soft:#e3eef2;
-  --font-body:"IBM Plex Sans","Segoe UI",Helvetica,Arial,sans-serif;
-  --font-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --page:#f3f4f6;--paper:#ffffff;--wash:#f8f9fa;
+  --ink:#212529;--muted:#6c757d;--faint:#9aa1a8;
+  --line:#dee2e6;--line-strong:#ced4da;
+  --band:#0d6efd;--on-band:#ffffff;
+  --key:#0d6efd;--key-hover:#0b5ed7;--key-soft:#cfe2ff;--key-light:#9ec5fe;--key-text:#084298;--hl:#fd7e14;
+  --ok:#198754;--ok-soft:#d1e7dd;--ok-text:#0f5132;
+  --warn:#ffc107;--warn-soft:#fff3cd;--warn-text:#664d03;
+  --danger:#dc3545;--danger-soft:#f8d7da;--danger-text:#842029;
+  --neutral:#6c757d;
+  --focus:0 0 0 .25rem rgba(13,110,253,.25);
+  --radius:6px;--radius-lg:8px;
+  --font-body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-mono:SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     color-scheme:dark;
-    --page:#0e0e0e; --paper:#151515; --wash:#1f1f1f; --ink:#ededeb; --muted:#a3a3a0; --faint:#7c7c79;
-    --line:#363634; --line-strong:#6e6e6b; --key:#7cc4de; --key-soft:#16303a;
+    --page:#1a1d20;--paper:#212529;--wash:#2b3035;--ink:#dee2e6;--muted:#adb5bd;--faint:#868e96;
+    --line:#373b3e;--line-strong:#495057;--band:#0a58ca;--on-band:#ffffff;
+    --key:#0d6efd;--key-hover:#3d8bfd;--key-soft:#031633;--key-light:#3d6fb6;--key-text:#6ea8fe;--hl:#fd7e14;
+    --ok:#198754;--ok-soft:#051b11;--ok-text:#75b798;
+    --warn:#ffc107;--warn-soft:#332701;--warn-text:#ffda6a;
+    --danger:#dc3545;--danger-soft:#2c0b0e;--danger-text:#ea868f;
+    --neutral:#6c757d;
   }
 }
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --page:#0e0e0e; --paper:#151515; --wash:#1f1f1f; --ink:#ededeb; --muted:#a3a3a0; --faint:#7c7c79;
-  --line:#363634; --line-strong:#6e6e6b; --key:#7cc4de; --key-soft:#16303a;
+  --page:#1a1d20;--paper:#212529;--wash:#2b3035;--ink:#dee2e6;--muted:#adb5bd;--faint:#868e96;
+  --line:#373b3e;--line-strong:#495057;--band:#0a58ca;--on-band:#ffffff;
+  --key:#0d6efd;--key-hover:#3d8bfd;--key-soft:#031633;--key-light:#3d6fb6;--key-text:#6ea8fe;--hl:#fd7e14;
+  --ok:#198754;--ok-soft:#051b11;--ok-text:#75b798;
+  --warn:#ffc107;--warn-soft:#332701;--warn-text:#ffda6a;
+  --danger:#dc3545;--danger-soft:#2c0b0e;--danger-text:#ea868f;
+  --neutral:#6c757d;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;background:var(--page)}
 body{margin:0;background:var(--page);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.5}
 @media print{html,body{background:#fff}}
-.wrap{max-width:1120px;margin:0 auto;padding:32px 20px 64px;display:flex;flex-direction:column;gap:36px}
+.wrap{max-width:1120px;margin:0 auto;padding:24px 20px 64px;display:flex;flex-direction:column;gap:32px}
 section{display:flex;flex-direction:column;gap:16px}
 
-h1{font-size:30px;font-weight:600;line-height:1.15;margin:0;text-wrap:balance;display:flex;align-items:center;gap:10px}
-h1 .title-icon{flex:0 0 auto;width:28px;height:28px;color:var(--ink)}
-h2{font-size:19px;font-weight:600;margin:0;text-wrap:balance}
-h3{font-size:16px;font-weight:600;margin:0;line-height:1.3}
+h1{font-size:28px;font-weight:500;line-height:1.2;margin:0;text-wrap:balance;display:flex;align-items:center;gap:10px}
+h1 .title-icon{flex:0 0 auto;width:28px;height:28px;color:currentColor}
+h2{font-size:20px;font-weight:500;margin:0;text-wrap:balance}
+h3{font-size:17px;font-weight:500;margin:0;line-height:1.3}
 p{margin:0;max-width:68ch}
-.note{font-size:12.5px;color:var(--muted)}
-a{color:var(--key)}
-:focus-visible{outline:2px solid var(--key);outline-offset:2px}
+.note{font-size:13px;color:var(--muted)}
+a{color:var(--key-text)}
+a:hover{color:var(--key-hover)}
+:focus-visible{outline:none;box-shadow:var(--focus)}
 
-.brand-row{border-bottom:2px solid var(--ink);padding-bottom:20px}
-.subtitle{color:var(--muted);margin-top:8px;max-width:64ch}
+.brand-row{background:var(--band);color:var(--on-band);border-radius:var(--radius-lg);padding:22px 24px}
+.subtitle{color:var(--on-band);opacity:.88;margin-top:8px;max-width:64ch}
 
 .cards{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
-.card{background:var(--paper);border:1px solid var(--line-strong);padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
-.card-head{display:flex;flex-direction:column;gap:4px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-lg);padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.card-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;background:var(--wash);border-bottom:1px solid var(--line);margin:-16px -16px 0;padding:10px 16px;border-radius:var(--radius-lg) var(--radius-lg) 0 0}
+.card-head h3 a{text-decoration:none}
+.card-head h3 a:hover{text-decoration:underline}
 .card-head .tag{font-family:var(--font-mono);font-size:12.5px;color:var(--muted)}
-.card p{font-size:13.5px;max-width:100ch}
-.card .open{margin-top:auto;font-size:13.5px;font-weight:600}
+.card p{font-size:14px;max-width:100ch}
+.card .open{margin-top:auto;align-self:flex-start;font-size:14px;line-height:1.5;padding:6px 14px;border:1px solid var(--key);border-radius:var(--radius);background:var(--key);color:#fff;text-decoration:none;transition:background .15s,border-color .15s}
+.card .open:hover{background:var(--key-hover);border-color:var(--key-hover);color:#fff}
 
-footer{border-top:1px solid var(--line-strong);padding-top:14px}
+footer{border-top:1px solid var(--line);padding-top:14px}
 </style>
 </head>
 <body>
@@ -94,7 +106,7 @@ footer{border-top:1px solid var(--line-strong);padding-top:14px}
       <article class="card">
         <div class="card-head">
           <h3><a href="https://joshgoldblatt-ctrl.github.io/NavigateColumnSplitter/">Navigate File Generator for CUNY</a></h3>
-          <span class="tag">Version 1.7 · Released December 7, 2026</span>
+          <span class="tag">Version 1.8 · Released December 10, 2026</span>
         </div>
         <p>Turn a Navigate export (for instance, Advanced Search or V3 Student Report) into an analysis-ready file: split any Assigned Staff relationship into its own column, and flag the categories you care about.</p>
         <a class="open" href="https://joshgoldblatt-ctrl.github.io/NavigateColumnSplitter/">Open app</a>
@@ -103,7 +115,7 @@ footer{border-top:1px solid var(--line-strong);padding-top:14px}
       <article class="card">
         <div class="card-head">
           <h3><a href="https://joshgoldblatt-ctrl.github.io/NavigateEnrollmentRollUp/">Navigate Student Enrollment Column Builder for CUNY</a></h3>
-          <span class="tag">Version 1.8 · Released December 8, 2026</span>
+          <span class="tag">Version 1.9 · Released December 10, 2026</span>
         </div>
         <p>Turn a Navigate Enrollments Report, which lists a student once per course and once per meeting time, into one row per student, with a column block for each active course and optional columns for Assigned Staff relationships and categories.</p>
         <a class="open" href="https://joshgoldblatt-ctrl.github.io/NavigateEnrollmentRollUp/">Open app</a>
@@ -112,7 +124,7 @@ footer{border-top:1px solid var(--line-strong);padding-top:14px}
       <article class="card">
         <div class="card-head">
           <h3><a href="https://joshgoldblatt-ctrl.github.io/NavigateCheckinCleanupApp/">Navigate Check-in Cleanup App for CUNY</a></h3>
-          <span class="tag">Version 1.4 · Released December 7, 2026</span>
+          <span class="tag">Version 1.5 · Released December 10, 2026</span>
         </div>
         <p>Filter check-in records by service, compare them against appointment data, and remove duplicates for accurate student activity reporting.</p>
         <a class="open" href="https://joshgoldblatt-ctrl.github.io/NavigateCheckinCleanupApp/">Open app</a>
@@ -121,7 +133,7 @@ footer{border-top:1px solid var(--line-strong);padding-top:14px}
       <article class="card">
         <div class="card-head">
           <h3><a href="https://joshgoldblatt-ctrl.github.io/NavigateAppointmentServicesApp/">Navigate Appointment Services App for CUNY</a></h3>
-          <span class="tag">Version 1.0 · Released December 7, 2026</span>
+          <span class="tag">Version 1.1 · Released December 10, 2026</span>
         </div>
         <p>Upload a Navigate appointment report to see services broken out by location and staff, with appointment counts, unique students, and optional removal of duplicate appointments.</p>
         <a class="open" href="https://joshgoldblatt-ctrl.github.io/NavigateAppointmentServicesApp/">Open app</a>
@@ -130,7 +142,7 @@ footer{border-top:1px solid var(--line-strong);padding-top:14px}
       <article class="card">
         <div class="card-head">
           <h3><a href="https://joshgoldblatt-ctrl.github.io/JourneyStatsApp/">Navigate Journeys Analyzer App</a></h3>
-          <span class="tag">Version 2.3 · Released December 8, 2026</span>
+          <span class="tag">Version 2.4 · Released December 10, 2026</span>
         </div>
         <p>Upload a Journeys report CSV to view stats and download a flattened file.</p>
         <a class="open" href="https://joshgoldblatt-ctrl.github.io/JourneyStatsApp/">Open app</a>
@@ -146,7 +158,7 @@ footer{border-top:1px solid var(--line-strong);padding-top:14px}
       <article class="card">
         <div class="card-head">
           <h3><a href="https://joshgoldblatt-ctrl.github.io/checkin_imports_cuny/">Navigate Data Import App - Check-ins for CUNY</a></h3>
-          <span class="tag">Version 1.1 · Released December 10, 2026</span>
+          <span class="tag">Version 1.2 · Released December 10, 2026</span>
         </div>
         <p>Convert a check-in file into an upload-ready CSV for Navigate, after checking it for duplicates.</p>
         <a class="open" href="https://joshgoldblatt-ctrl.github.io/checkin_imports_cuny/">Open app</a>
@@ -155,7 +167,7 @@ footer{border-top:1px solid var(--line-strong);padding-top:14px}
       <article class="card">
         <div class="card-head">
           <h3><a href="https://joshgoldblatt-ctrl.github.io/relationship_import_cuny/">Navigate Relationship Import App for CUNY</a></h3>
-          <span class="tag">Version 1.2 · Released December 10, 2026</span>
+          <span class="tag">Version 1.3 · Released December 10, 2026</span>
         </div>
         <p>Upload a student list, review it for duplicates and problems, and export a Navigate relationship import file that assigns or removes advisors, mentors, and other staff relationships.</p>
         <a class="open" href="https://joshgoldblatt-ctrl.github.io/relationship_import_cuny/">Open app</a>
